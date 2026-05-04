@@ -12,7 +12,6 @@ entries_list = []
 
 
 def validate_input():
-    """Проверка данных (Пункт 5)"""
     try:
         datetime.strptime(entry_date.get(), "%Y-%m-%d")
     except ValueError:
@@ -29,7 +28,6 @@ def validate_input():
     return True
 
 def refresh_display(filter_mode=None):
-    """Обновление списка на экране (Пункт 3)"""
     listbox.delete(0, tk.END)
     
     to_show = entries_list
@@ -44,7 +42,6 @@ def refresh_display(filter_mode=None):
         listbox.insert(tk.END, txt)
 
 def add_to_list():
-    """Добавление в память программы (Пункт 2)"""
     if validate_input():
         new_entry = {
             "date": entry_date.get(),
@@ -59,7 +56,6 @@ def add_to_list():
         entry_desc.delete(0, tk.END)
 
 def save_to_file():
-    """Сохранение В файл data.json (Пункт 4)"""
     try:
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             json.dump(entries_list, f, ensure_ascii=False, indent=4)
